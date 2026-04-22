@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aurum Jewels</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ================= GLOBAL ================= */
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Poppins',sans-serif;background:#0f0f0f;color:#fff;}
+h1,h2,h3{font-family:'Playfair Display',serif;}
+a{text-decoration:none;color:inherit;}
+.container{width:90%;margin:auto;}
+
+/* ================= NAVBAR ================= */
+.navbar{position:sticky;top:0;background:#0f0f0f;padding:20px 0;z-index:1000;border-bottom:1px solid rgba(255,255,255,0.1);} 
+.navbar .nav-container{display:flex;justify-content:space-between;align-items:center;}
+.logo{font-size:24px;font-weight:600;color:#d4af37;}
+.nav-links a{margin-left:30px;position:relative;}
+.nav-links a::after{content:"";position:absolute;width:0;height:2px;background:#d4af37;left:0;bottom:-5px;transition:0.3s;}
+.nav-links a:hover::after{width:100%;}
+
+/* ================= HERO ================= */
+.hero{height:90vh;background:url('https://images.unsplash.com/photo-1605100804763-247f67b3557e') center/cover no-repeat;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;}
+.hero::before{content:"";position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.7));}
+.hero-content{position:relative;z-index:1;}
+.hero h1{font-size:60px;margin-bottom:10px;}
+.hero p{font-size:18px;margin-bottom:20px;}
+.btn{background:#d4af37;color:#000;padding:12px 30px;border:none;cursor:pointer;transition:0.3s;}
+.btn:hover{background:#fff;}
+
+/* ================= COLLECTION ================= */
+.section{padding:80px 0;}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:30px;}
+.card{background:#1a1a1a;border-radius:10px;overflow:hidden;transition:0.3s;}
+.card img{width:100%;height:250px;object-fit:cover;transition:0.4s;}
+.card:hover img{transform:scale(1.1);} 
+.card-content{padding:20px;}
+.card h3{margin-bottom:10px;color:#d4af37;}
+
+/* ================= CATEGORIES ================= */
+.category-card{position:relative;overflow:hidden;border-radius:10px;}
+.category-card img{width:100%;height:250px;object-fit:cover;}
+.category-overlay{position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;opacity:0;transition:0.3s;}
+.category-card:hover .category-overlay{opacity:1;}
+.category-overlay h3{color:#d4af37;font-size:22px;}
+
+/* ================= PRODUCTS ================= */
+.product{background:#1a1a1a;padding:15px;border-radius:10px;text-align:center;}
+.product img{width:100%;height:200px;object-fit:cover;border-radius:10px;}
+.product h4{margin:10px 0;}
+
+/* ================= ABOUT ================= */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;}
+.about img{width:100%;border-radius:10px;}
+
+/* ================= FAQ ================= */
+.faq-item{margin-bottom:10px;}
+.faq-item input{display:none;}
+.faq-question{background:#1a1a1a;padding:15px;cursor:pointer;}
+.faq-answer{max-height:0;overflow:hidden;background:#262626;padding:0 15px;transition:0.3s;}
+.faq-item input:checked ~ .faq-answer{max-height:200px;padding:15px;}
+
+/* ================= CONTACT ================= */
+.contact form{display:flex;flex-direction:column;gap:15px;}
+.contact input,.contact textarea{padding:12px;background:#1a1a1a;border:none;color:#fff;}
+.contact input:focus,.contact textarea:focus{outline:1px solid #d4af37;}
+
+/* ================= FOOTER ================= */
+.footer{background:#000;padding:40px 0;margin-top:50px;}
+.footer-content{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;}
+.footer h3{color:#d4af37;margin-bottom:10px;}
+.footer p,a{font-size:14px;color:#ccc;}
+.footer-bottom{text-align:center;margin-top:20px;font-size:12px;color:#777;}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:768px){
+.hero h1{font-size:40px;}
+.about{grid-template-columns:1fr;}
+.nav-links{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+<div class="container nav-container">
+<div class="logo">Aurum Jewels</div>
+<div class="nav-links">
+<a href="#">Home</a>
+<a href="#collections">Collections</a>
+<a href="#categories">Categories</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</div>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+<div class="hero-content">
+<h1>Timeless Elegance</h1>
+<p>Discover handcrafted luxury jewellery</p>
+<button class="btn">Shop Now</button>
+</div>
+</section>
+
+<!-- COLLECTION -->
+<section class="section" id="collections">
+<div class="container">
+<h2>Collections</h2>
+<div class="grid">
+<div class="card">
+<img src="https://images.unsplash.com/photo-1611599537845-1c1c0b6a92d5">
+<div class="card-content">
+<h3>Gold</h3>
+<p>Premium handcrafted gold pieces</p>
+<p>₹20,000 - ₹2,00,000</p>
+</div>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1588444650700-6f2c7b6c7e8a">
+<div class="card-content">
+<h3>Silver</h3>
+<p>Elegant modern silver jewellery</p>
+<p>₹5,000 - ₹50,000</p>
+</div>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f">
+<div class="card-content">
+<h3>Diamond</h3>
+<p>Luxury diamond collections</p>
+<p>₹50,000 - ₹5,00,000</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section" id="categories">
+<div class="container">
+<h2>Categories</h2>
+<div class="grid">
+<div class="category-card"><img src="https://images.unsplash.com/photo-1600180758890-6b94519a8ba4"><div class="category-overlay"><h3>Rings</h3></div></div>
+<div class="category-card"><img src="https://images.unsplash.com/photo-1588444650733-dfd5c36f92a0"><div class="category-overlay"><h3>Necklaces</h3></div></div>
+<div class="category-card"><img src="https://images.unsplash.com/photo-1600181952937-3c6b9f8d6d7c"><div class="category-overlay"><h3>Earrings</h3></div></div>
+<div class="category-card"><img src="https://images.unsplash.com/photo-1617038260897-41a1f7a7d2a5"><div class="category-overlay"><h3>Bracelets</h3></div></div>
+</div>
+</div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="section">
+<div class="container">
+<h2>Featured Products</h2>
+<div class="grid">
+<div class="product"><img src="https://images.unsplash.com/photo-1617038260897-41a1f7a7d2a5"><h4>Diamond Ring</h4><p>₹75,000</p><button class="btn">Add to Cart</button></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1600180758890-6b94519a8ba4"><h4>Gold Necklace</h4><p>₹1,20,000</p><button class="btn">Add to Cart</button></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1588444650733-dfd5c36f92a0"><h4>Silver Earrings</h4><p>₹15,000</p><button class="btn">Add to Cart</button></div>
+<div class="product"><img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f"><h4>Luxury Bracelet</h4><p>₹45,000</p><button class="btn">Add to Cart</button></div>
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+<div class="container about">
+<div>
+<h2>About Aurum</h2>
+<p>Aurum Jewels embodies timeless elegance and craftsmanship. Each piece is designed with precision, blending heritage with modern luxury to create jewellery that tells a story of sophistication.</p>
+</div>
+<img src="https://images.unsplash.com/photo-1600181952937-3c6b9f8d6d7c">
+</div>
+</section>
+
+<!-- FAQ -->
+<section class="section">
+<div class="container">
+<h2>FAQ</h2>
+<div class="faq-item"><input type="checkbox" id="q1"><label class="faq-question" for="q1">Do you offer international shipping?</label><div class="faq-answer">Yes, we ship worldwide with secure packaging.</div></div>
+<div class="faq-item"><input type="checkbox" id="q2"><label class="faq-question" for="q2">Are your diamonds certified?</label><div class="faq-answer">All diamonds are certified and ethically sourced.</div></div>
+<div class="faq-item"><input type="checkbox" id="q3"><label class="faq-question" for="q3">What is your return policy?</label><div class="faq-answer">We offer 7-day hassle-free returns.</div></div>
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact" id="contact">
+<div class="container">
+<h2>Contact Us</h2>
+<form>
+<input type="text" placeholder="Your Name">
+<input type="email" placeholder="Your Email">
+<textarea rows="5" placeholder="Message"></textarea>
+<button class="btn">Send Message</button>
+</form>
+<p>Email: support@aurumjewels.com</p>
+<p>Address: Bangalore, India</p>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+<div class="container footer-content">
+<div><h3>Aurum Jewels</h3><p>Luxury redefined with elegance.</p></div>
+<div><h3>Links</h3><a href="#">Home</a><br><a href="#">Collections</a></div>
+<div><h3>Social</h3><p>Instagram | Facebook | Twitter</p></div>
+</div>
+<div class="footer-bottom">© 2026 Aurum Jewels. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
+
+
+
